@@ -55,7 +55,9 @@
             <td>Contact:</td>
             <td>
               <% @organization.contacts.each do |contact| %>
-                <%= display_human_name(contact.name) %><br />
+                <% if contact.name.present? %>
+                  <%= display_human_name(contact.name) %><br />
+                <% end %>
               <% end %>
             </td>
           </tr>
@@ -67,4 +69,3 @@
 
   </section>
 </section>
-

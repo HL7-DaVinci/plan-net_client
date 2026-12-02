@@ -5,11 +5,11 @@ A live demo is hosted by [HL7 FHIR Foundry](https://foundry.hl7.org/products/ce4
 
 ## Installation and Deployment
 
-The client reference implementation can installed and run locally on your machine.  Install the following dependencies first:
+The client reference implementation can be installed and run locally on your machine.  Install the following dependencies first:
 
-* [Ruby 2.6+](https://www.ruby-lang.org/en/)
+* [Ruby 3.4.10](https://www.ruby-lang.org/en/)
 * [Ruby Bundler](http://bundler.io/)
-* [PostgreSQL](https://www.postgresql.org/)
+* SQLite
 
 And run the following commands from the terminal:
 
@@ -19,7 +19,6 @@ git clone https://github.com/HL7-DaVinci/plan-net_client
 cd plan-net_client
 bundle install
 ```
-Start PostgreSQL
 
 Create the zipcode database:
 ```sh

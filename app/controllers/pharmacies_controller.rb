@@ -108,7 +108,7 @@ class PharmaciesController < ApplicationController
         search: { parameters: query }
       ).resource
 
-      session[:search] = URI.decode(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle.link.first
+      session[:search] = URI::DEFAULT_PARSER.unescape(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle.link.first
 
       @locations = {}
       @orgaffs = []

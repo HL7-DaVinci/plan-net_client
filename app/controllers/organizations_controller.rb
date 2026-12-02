@@ -49,8 +49,7 @@ class OrganizationsController < ApplicationController
     
       @bundle = reply.resource
       @search = "<Search String in Returned Bundle is empty>"
-      binding.pry 
-      @search = URI.decode(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle && @bundle.link && @bundle.link.first 
+      @search = URI::DEFAULT_PARSER.unescape(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle && @bundle.link && @bundle.link.first
     end
 
     update_bundle_links

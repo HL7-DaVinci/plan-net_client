@@ -66,7 +66,7 @@ class HealthcareServicesController < ApplicationController
       update_page(params[:page])
     else
       base_params = {
-        _include: ['HealthcareService:providedBy', 'HealthcareService:location']
+        _include: ['HealthcareService:organization', 'HealthcareService:location']
  #       _profile: 'http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-HealthcareService'
       }
 
@@ -93,7 +93,7 @@ class HealthcareServicesController < ApplicationController
 
     # Prepare the query string for display on the page
     @search = "<Search String in Returned Bundle is empty>"
-    @search = URI.decode(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle.link.first 
+    @search = URI::DEFAULT_PARSER.unescape(@bundle.link.select { |l| l.relation === "self"}.first.url) if @bundle.link.first
 
     # Prepare the links for the Next and Previous buttons
     update_bundle_links

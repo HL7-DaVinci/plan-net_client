@@ -1,4 +1,4 @@
-FROM ruby:2.7.8
+FROM ruby:3.4.10
 # Install apt based dependencies required to run Rails as 
 # well as RubyGems. As the Ruby image itself is based on a 
 # Debian image, we use apt-get to install those.
@@ -20,7 +20,6 @@ COPY . .
 # will be cached unless changes to one of those two files 
 # are made.
 COPY Gemfile Gemfile.lock ./ 
-RUN gem install bundler -v 2.4.22
 RUN bundle install --jobs 20 --retry 5
 RUN RAILS_ENV=development bundle exec rails db:create db:migrate
 

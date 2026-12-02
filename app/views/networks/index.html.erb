@@ -57,7 +57,7 @@
           </td>
           <td>
             <% network.contacts.each do |contact| %>
-              <%= display_human_name(contact.name) %>
+              <%= display_human_name(contact.name) if contact.name.present? %>
             <% end %>
           </td>
         </tr>

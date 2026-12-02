@@ -27,7 +27,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: <%= ENV["DATABASE_URL_TEST"] %>
+  database: <%= ENV.fetch("DATABASE_URL_TEST", "db/plan_net_test.sqlite3") %>
 
 production:
   <<: *default
